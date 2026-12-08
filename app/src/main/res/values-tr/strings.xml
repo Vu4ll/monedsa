@@ -71,6 +71,10 @@
     <string name="auto_off">Kapalı</string>
     <string name="auto_daily">Günlük</string>
     <string name="auto_weekly">Haftalık</string>
+    <string name="export_file">Dosyaya dışa aktar</string>
+    <string name="export_file_desc">Tüm verilerini bu telefona yedek dosyası olarak kaydet</string>
+    <string name="export_done">Yedek dosyası kaydedildi</string>
+    <string name="error_export">Dosya kaydedilemedi</string>
     <string name="import_file">Dosyadan içe aktar</string>
     <string name="import_file_desc">Bir yedeği veya eski Monedsa uygulamasından alınan dışa aktarımı yükleyin</string>
     <string name="restore">Değiştir</string>

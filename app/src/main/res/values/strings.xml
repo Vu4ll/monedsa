@@ -72,6 +72,10 @@
     <string name="auto_off">Off</string>
     <string name="auto_daily">Daily</string>
     <string name="auto_weekly">Weekly</string>
+    <string name="export_file">Export to file</string>
+    <string name="export_file_desc">Save all your data as a backup file on this phone</string>
+    <string name="export_done">Backup file saved</string>
+    <string name="error_export">The file couldn\'t be saved</string>
     <string name="import_file">Import from file</string>
     <string name="import_file_desc">Import a backup or the export from the old Monedsa app</string>
     <string name="restore">Replace</string>

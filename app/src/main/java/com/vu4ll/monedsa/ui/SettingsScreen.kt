@@ -43,6 +43,7 @@ import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.FileOpen
+import androidx.compose.material.icons.filled.SaveAlt
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Language
@@ -211,6 +212,22 @@ fun SettingsScreen(c: AppContainer, s: Settings) {
         }
     }
 
+    val exportFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        uri ?: return@rememberLauncherForActivityResult
+        scope.launch {
+            try {
+                val text = c.backup.exportJson()
+                withContext(Dispatchers.IO) {
+                    ctx.contentResolver.openOutputStream(uri, "wt")!!.bufferedWriter().use { it.write(text) }
+                }
+                msg(R.string.export_done)
+            } catch (e: Exception) {
+                android.util.Log.w("Monedsa", "Export to file failed", e)
+                msg(R.string.error_export)
+            }
+        }
+    }
+
     fun open(url: String) = ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
 
     val space = com.vu4ll.monedsa.ui.LocalBottomBarSpace.current
@@ -286,6 +303,12 @@ fun SettingsScreen(c: AppContainer, s: Settings) {
                         c.prefs.setAutoBackup(AutoBackup.OFF)
                         BackupWorker.schedule(ctx, AutoBackup.OFF)
                     }
+                }
+            }
+            // Only offered when there is something to save.
+            if ((allTime?.total ?: 0) > 0) {
+                Row(Icons.Default.SaveAlt, R.string.export_file, stringResource(R.string.export_file_desc)) {
+                    exportFile.launch("monedsa-backup-${java.time.LocalDate.now()}.json")
                 }
             }
             Row(Icons.Default.FileOpen, R.string.import_file, stringResource(R.string.import_file_desc)) {

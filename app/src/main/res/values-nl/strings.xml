@@ -71,6 +71,10 @@
     <string name="auto_off">Uit</string>
     <string name="auto_daily">Dagelijks</string>
     <string name="auto_weekly">Wekelijks</string>
+    <string name="export_file">Exporteren naar bestand</string>
+    <string name="export_file_desc">Sla al je gegevens op als back-upbestand op deze telefoon</string>
+    <string name="export_done">Back-upbestand opgeslagen</string>
+    <string name="error_export">Het bestand kan niet worden opgeslagen</string>
     <string name="import_file">Importeren uit bestand</string>
     <string name="import_file_desc">Importeer een back-up of de export uit de oude Monedsa-app</string>
     <string name="restore">Vervangen</string>
