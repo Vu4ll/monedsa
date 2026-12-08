@@ -2,12 +2,16 @@ package com.vu4ll.monedsa
 
 import android.graphics.Color
 import android.os.Bundle
+import android.os.SystemClock
+import android.view.animation.AccelerateInterpolator
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vu4ll.monedsa.data.ThemeMode
@@ -16,13 +20,34 @@ import com.vu4ll.monedsa.ui.theme.MonedsaTheme
 
 // AppCompatActivity (not ComponentActivity) so per-app language works on Android < 13.
 class MainActivity : AppCompatActivity() {
+    // Set once settings have loaded; the coin stays up until then.
+    private var ready = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        val splash = installSplashScreen()
+        val shownAt = SystemClock.uptimeMillis()
+        // Hold the coin briefly even on a fast start so the launch doesn't snap.
+        splash.setKeepOnScreenCondition { !ready || SystemClock.uptimeMillis() - shownAt < SPLASH_MIN_MS }
+        splash.setOnExitAnimationListener { provider ->
+            provider.iconView.animate()
+                .scaleX(1.35f).scaleY(1.35f).alpha(0f)
+                .setInterpolator(AccelerateInterpolator())
+                .setDuration(380)
+                .start()
+            provider.view.animate()
+                .alpha(0f)
+                .setStartDelay(120)
+                .setDuration(380)
+                .withEndAction { provider.remove() }
+                .start()
+        }
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val container = (application as MonedsaApp).container
         setContent {
             val settings by container.prefs.settings.collectAsStateWithLifecycle(null)
             val s = settings ?: return@setContent
+            SideEffect { ready = true }
             val dark = when (s.theme) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
                 ThemeMode.LIGHT -> false
@@ -37,5 +62,9 @@ class MainActivity : AppCompatActivity() {
             }
             MonedsaTheme(dark) { AppNav(container, s) }
         }
+    }
+
+    private companion object {
+        const val SPLASH_MIN_MS = 650L
     }
 }
