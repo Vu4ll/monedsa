@@ -6,6 +6,8 @@ import { links, ui, type Lang } from "../i18n";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
+// Same order as t.shots.items
+const shotFiles = ["home", "add", "categories", "settings"];
 ---
 
 <Base lang={lang} title={t.meta.title} description={t.meta.description}>
@@ -64,11 +66,17 @@ const t = ui[lang];
     <h2 id="shots-title" class="wrap">{t.shots.title}</h2>
     <ul class="shot-strip" role="list">
       {
-        t.shots.items.map((name) => (
+        t.shots.items.map((name, i) => (
           <li class="shot">
-            <div class="shot-frame" role="img" aria-label={`${name}: ${t.shots.placeholder}`}>
-              <span>{t.shots.placeholder}</span>
-            </div>
+            <img
+              class="shot-frame"
+              src={`/shots/${lang}-${shotFiles[i]}.webp`}
+              alt={name}
+              width="480"
+              height="1040"
+              loading="lazy"
+              decoding="async"
+            />
             <p>{name}</p>
           </li>
         ))

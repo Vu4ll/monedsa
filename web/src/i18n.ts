@@ -82,7 +82,6 @@ const en = {
   },
   shots: {
     title: "A look inside",
-    placeholder: "Screenshot coming soon",
     items: ["Home", "New transaction", "Categories", "Settings"],
   },
   move: {
@@ -93,7 +92,7 @@ const en = {
       "Update to Monedsa 2.0.",
       "Open Settings, tap Import from file and choose the .json file.",
     ],
-    after: "After 20 December, data on the old server can no longer be exported.",
+    after: "Missed the deadline? Until 1 May 2027 you can request your old data by emailing contact@vu4ll.nl.",
   },
   download: {
     title: "Get Monedsa",
@@ -174,7 +173,6 @@ const tr: Strings = {
   },
   shots: {
     title: "İçeriden bir bakış",
-    placeholder: "Ekran görüntüsü yakında",
     items: ["Ana sayfa", "Yeni işlem", "Kategoriler", "Ayarlar"],
   },
   move: {
@@ -185,7 +183,7 @@ const tr: Strings = {
       "Monedsa 2.0'a güncelleyin.",
       "Ayarlar'ı açın, Dosyadan içe aktar'a dokunun ve .json dosyasını seçin.",
     ],
-    after: "20 Aralık'tan sonra eski sunucudaki veriler dışa aktarılamaz.",
+    after: "Dışa aktarmayı kaçırdınız mı? 1 Mayıs 2027'ye kadar contact@vu4ll.nl adresine yazarak eski verilerinizi talep edebilirsiniz.",
   },
   download: {
     title: "Monedsa'yı edinin",
@@ -264,7 +262,6 @@ const nl: Strings = {
   },
   shots: {
     title: "Een kijkje in de app",
-    placeholder: "Schermafbeelding volgt",
     items: ["Start", "Nieuwe transactie", "Categorieën", "Instellingen"],
   },
   move: {
@@ -275,7 +272,7 @@ const nl: Strings = {
       "Update naar Monedsa 2.0.",
       "Open Instellingen, tik op Importeren uit bestand en kies het .json-bestand.",
     ],
-    after: "Na 20 december kunnen gegevens op de oude server niet meer worden geëxporteerd.",
+    after: "Te laat? Tot 1 mei 2027 kun je je oude gegevens opvragen door te mailen naar contact@vu4ll.nl.",
   },
   download: {
     title: "Monedsa downloaden",

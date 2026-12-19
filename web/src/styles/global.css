@@ -258,7 +258,7 @@ h2 {
 .feature-list dt { font-weight: 650; font-size: 1.125rem; letter-spacing: -0.01em; }
 .feature-list dd { color: var(--muted); margin-top: 6px; }
 
-/* Screenshots (placeholders until the final build) */
+/* Screenshots */
 
 .shots h2 { margin-bottom: 40px; }
 .shot-strip {
@@ -270,11 +270,9 @@ h2 {
 }
 .shot { scroll-snap-align: start; display: grid; gap: 12px; }
 .shot-frame {
-  aspect-ratio: 9 / 19.5; border-radius: 28px;
+  display: block; width: 100%; height: auto; aspect-ratio: 480 / 1040; border-radius: 28px;
   background: var(--sunk); border: 1px solid var(--line);
-  display: grid; place-items: center; padding: 16px; text-align: center;
 }
-.shot-frame span { color: var(--muted); font-size: 0.875rem; }
 .shot p { font-weight: 600; }
 
 /* Moving from 1.6: a real sequence, so it's numbered */
