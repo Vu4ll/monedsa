@@ -1,16 +1,18 @@
 # Monedsa - Gelir Gider Takip Uygulaması
 
+Türkçe | [İngilizce](README.md) | [Felemenkçe](README_NL.md)
+
 > [!WARNING]
 > **Monedsa sunucusu 20 Aralık 2026'da kapatılıyor.** Monedsa 2.0 tamamen çevrimdışı çalışan yeni bir sürüm: verileriniz cihazınızda kalır, isterseniz kendi Google Drive'ınıza yedekleyebilirsiniz. Hesap veya giriş gerekmez.
 >
-> **Sunucu kapanmadan önce verilerinizi dışa aktarın:** Monedsa 1.6'da *Ayarlar → Verilerimi dışa aktar* ile `.json` dosyasını kaydedin. 2.0'a güncelledikten sonra *Ayarlar → Dosyadan içe aktar* ile geri yükleyin. 20 Aralık'tan sonra sunucudaki veriler dışa aktarılamaz.
+> **Sunucu kapanmadan önce verilerinizi dışa aktarın:** Monedsa 1.6'da *Ayarlar → Verilerimi dışa aktar* ile `.json` dosyasını kaydedin. 2.0'a güncelledikten sonra *Ayarlar → Dosyadan içe aktar* ile geri yükleyin. Dışa aktarmayı kaçırdıysanız, 1 Mayıs 2027'ye kadar [contact@vu4ll.nl](mailto:contact@vu4ll.nl) adresine yazarak eski verilerinizi talep edebilirsiniz.
 
-![Version](https://img.shields.io/badge/version-2.0-blue.svg)
+![Version](https://img.shields.io/badge/version-2.1-blue.svg)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff.svg)
 ![Android](https://img.shields.io/badge/Android-7.0+-3ddc84.svg)
 ![License](https://img.shields.io/badge/license-GPL3-yellow.svg)
 
-Türkçe | [İngilizce](README.md) | [Felemenkçe](README_NL.md)
+![Banner](/web/public/og-tr.png)
 
 [<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" 
 alt="Download from Google Play" height="80">](https://play.google.com/store/apps/details?id=com.vu4ll.monedsa)

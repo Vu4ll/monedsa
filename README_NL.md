@@ -1,16 +1,18 @@
 # Monedsa - Inkomsten & Uitgaven Tracker
 
+[Turks](README_TR.md) | [Engels](README.md) | Nederlands
+
 > [!WARNING]
 > **De Monedsa-server wordt op 20 december 2026 uitgeschakeld.** Monedsa 2.0 is een nieuwe, volledig offline versie: je gegevens blijven op je apparaat en je kunt ze optioneel in je eigen Google Drive back-uppen. Geen account of inloggen nodig.
 >
-> **Exporteer je gegevens vóór de uitschakeling:** ga in Monedsa 1.6 naar *Instellingen → Mijn gegevens exporteren* en bewaar het `.json`-bestand. Na de update naar 2.0 zet je het terug via *Instellingen → Importeren uit bestand*. Na 20 december kunnen gegevens op de server niet meer worden geëxporteerd.
+> **Exporteer je gegevens vóór de uitschakeling:** ga in Monedsa 1.6 naar *Instellingen → Mijn gegevens exporteren* en bewaar het `.json`-bestand. Na de update naar 2.0 zet je het terug via *Instellingen → Importeren uit bestand*. Te laat? Tot 1 mei 2027 kun je je oude gegevens opvragen door te mailen naar [contact@vu4ll.nl](mailto:contact@vu4ll.nl).
 
-![Version](https://img.shields.io/badge/version-2.0-blue.svg)
+![Version](https://img.shields.io/badge/version-2.1-blue.svg)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff.svg)
 ![Android](https://img.shields.io/badge/Android-7.0+-3ddc84.svg)
 ![License](https://img.shields.io/badge/license-GPL3-yellow.svg)
 
-[Turks](README_TR.md) | [Engels](README.md) | Nederlands
+![Banner](/web/public/og-nl.png)
 
 [<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" 
 alt="Download from Google Play" height="80">](https://play.google.com/store/apps/details?id=com.vu4ll.monedsa)
