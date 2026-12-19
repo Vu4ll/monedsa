@@ -130,7 +130,7 @@
     <string name="delete_category_text">This category will be removed. This can’t be undone.</string>
     <string name="most_used">Most used</string>
     <string name="all_categories">All categories</string>
-    <string name="pick_date">Pick a date</string>
+    <string name="pick_date">Date</string>
     <string name="amount">Amount</string>
     <string name="clear_filters">Clear filters</string>
     <string name="progress_connect">Connecting Google Drive…</string>

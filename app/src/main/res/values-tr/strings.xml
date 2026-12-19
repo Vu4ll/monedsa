@@ -72,7 +72,7 @@
     <string name="auto_daily">Günlük</string>
     <string name="auto_weekly">Haftalık</string>
     <string name="export_file">Dosyaya dışa aktar</string>
-    <string name="export_file_desc">Tüm verilerini bu telefona yedek dosyası olarak kaydet</string>
+    <string name="export_file_desc">Tüm verilerinizi bu telefona yedek dosyası olarak kaydedin</string>
     <string name="export_done">Yedek dosyası kaydedildi</string>
     <string name="error_export">Dosya kaydedilemedi</string>
     <string name="import_file">Dosyadan içe aktar</string>
@@ -129,7 +129,7 @@
     <string name="delete_category_text">Bu kategori kaldırılacak. Bu işlem geri alınamaz.</string>
     <string name="most_used">En çok kullanılanlar</string>
     <string name="all_categories">Tüm kategoriler</string>
-    <string name="pick_date">Tarih seç</string>
+    <string name="pick_date">Tarih</string>
     <string name="amount">Tutar</string>
     <string name="clear_filters">Filtreleri temizle</string>
     <string name="progress_connect">Google Drive bağlanıyor…</string>

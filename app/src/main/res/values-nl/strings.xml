@@ -129,7 +129,7 @@
     <string name="delete_category_text">Deze categorie wordt verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="most_used">Meest gebruikt</string>
     <string name="all_categories">Alle categorieën</string>
-    <string name="pick_date">Kies datum</string>
+    <string name="pick_date">Datum</string>
     <string name="amount">Bedrag</string>
     <string name="clear_filters">Filters wissen</string>
     <string name="progress_connect">Google Drive koppelen…</string>
