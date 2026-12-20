@@ -80,7 +80,7 @@ private enum class Tab(
 }
 
 @Composable
-fun AppNav(container: AppContainer, settings: Settings) {
+fun AppNav(container: AppContainer, settings: Settings, onShowWelcome: () -> Unit = {}) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
@@ -111,7 +111,7 @@ fun AppNav(container: AppContainer, settings: Settings) {
                         onDone = { nav.popBackStack() },
                     )
                 }
-                composable(Tab.SETTINGS.route) { SettingsScreen(container, settings) }
+                composable(Tab.SETTINGS.route) { SettingsScreen(container, settings, onShowWelcome) }
                 composable(
                     "edit/{id}",
                     arguments = listOf(navArgument("id") { type = NavType.LongType }),

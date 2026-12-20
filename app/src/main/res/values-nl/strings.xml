@@ -136,4 +136,46 @@
     <string name="progress_backup">Je gegevens worden geback-upt…</string>
     <string name="progress_download">Back-up downloaden…</string>
     <string name="progress_restore">Je gegevens worden hersteld…</string>
+
+    <!-- Welcome screens -->
+    <string name="show_welcome">Introductie tonen</string>
+    <string name="onb_skip">Overslaan</string>
+    <string name="onb_next">Volgende</string>
+    <string name="onb_start">Aan de slag</string>
+    <string name="onb_change">Wijzigen</string>
+    <string name="onb_welcome_title">Welkom bij Monedsa</string>
+    <string name="onb_welcome_text">Houd je inkomsten en uitgaven bij, eenvoudig en privé.</string>
+    <string name="onb_welcome_back_title">Welkom terug</string>
+    <string name="onb_welcome_back_text">Monedsa 2 werkt nu volledig offline: geen account en geen server. Je gegevens blijven op je telefoon.</string>
+    <string name="onb_welcome_point_private">Geen account, geen advertenties, geen tracking</string>
+    <string name="onb_welcome_point_drive">Optionele back-up in je eigen Google Drive</string>
+    <string name="onb_features_title">Wat je kunt doen</string>
+    <string name="onb_feature_tx">Inkomsten en uitgaven</string>
+    <string name="onb_feature_tx_desc">Voeg bedragen toe met categorie, datum en notitie</string>
+    <string name="onb_feature_month">Maandoverzicht</string>
+    <string name="onb_feature_month_desc">Je saldo en waar het geld naartoe ging</string>
+    <string name="onb_feature_categories">Eigen categorieën</string>
+    <string name="onb_feature_categories_desc">Elk met een eigen icoon en kleur</string>
+    <string name="onb_feature_search">Sorteren, filteren en zoeken</string>
+    <string name="onb_feature_search_desc">Vind elke transactie in een paar seconden</string>
+    <string name="onb_feature_look">Jouw stijl</string>
+    <string name="onb_feature_look_desc">Licht of donker thema, in het Nederlands, Engels of Turks</string>
+    <string name="onb_v1_title">Kom je van Monedsa 1.6?</string>
+    <string name="onb_v1_title_detected">Neem je gegevens uit 1.6 mee</string>
+    <string name="onb_v1_text">Kies het .json-bestand dat je in Monedsa 1.6 hebt opgeslagen met Mijn gegevens exporteren. Je transacties en categorieën komen dan op dit apparaat.</string>
+    <string name="onb_v1_no_file_title">Geen exportbestand?</string>
+    <string name="onb_v1_no_file_text">De oude server is offline gehaald. Tot 1 mei 2027 kun je je gegevens opvragen door te mailen naar %1$s.</string>
+    <string name="onb_v1_new_user">Nieuw bij Monedsa? Tik gewoon op Volgende.</string>
+    <string name="onb_backup_title">Maak een back-up</string>
+    <string name="onb_backup_text">Je gegevens staan alleen op deze telefoon. Maak een back-up in een privémap in je eigen Google Drive die alleen Monedsa kan openen.</string>
+    <string name="onb_backup_restore">Herstellen uit Google Drive</string>
+    <string name="onb_backup_later">Je kunt dit altijd wijzigen in Instellingen.</string>
+    <string name="onb_import_confirm_title">Gegevens importeren?</string>
+    <string name="onb_import_confirm_text">%1$d transacties en %2$d categorieën worden in Monedsa gezet.</string>
+    <string name="onb_import_confirm">Importeren</string>
+    <string name="onb_v1_done_title">Je gegevens zijn er</string>
+    <plurals name="onb_v1_done">
+        <item quantity="one">%1$d transactie staat nu op dit apparaat.</item>
+        <item quantity="other">%1$d transacties staan nu op dit apparaat.</item>
+    </plurals>
 </resources>

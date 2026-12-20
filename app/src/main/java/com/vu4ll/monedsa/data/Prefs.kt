@@ -22,6 +22,8 @@ data class Settings(
     val driveNeedsReconnect: Boolean,
     val autoBackup: AutoBackup,
     val lastBackupAt: Long?,
+    /** null until decided on first launch (existing users skip the welcome screens). */
+    val onboardingDone: Boolean?,
 )
 
 private val Context.store by preferencesDataStore("settings")
@@ -34,6 +36,7 @@ class Prefs(private val context: Context) {
         val driveNeedsReconnect = booleanPreferencesKey("drive_needs_reconnect")
         val autoBackup = stringPreferencesKey("auto_backup")
         val lastBackupAt = longPreferencesKey("last_backup_at")
+        val onboardingDone = booleanPreferencesKey("onboarding_done")
     }
 
     val settings: Flow<Settings> = context.store.data.map { it.toSettings() }
@@ -47,6 +50,7 @@ class Prefs(private val context: Context) {
         driveNeedsReconnect = this[K.driveNeedsReconnect] ?: false,
         autoBackup = this[K.autoBackup]?.let { runCatching { AutoBackup.valueOf(it) }.getOrNull() } ?: AutoBackup.OFF,
         lastBackupAt = this[K.lastBackupAt],
+        onboardingDone = this[K.onboardingDone],
     )
 
     suspend fun setTheme(v: ThemeMode) = context.store.edit { it[K.theme] = v.name }
@@ -66,6 +70,13 @@ class Prefs(private val context: Context) {
     }
     suspend fun setDriveNeedsReconnect(v: Boolean) = context.store.edit { it[K.driveNeedsReconnect] = v }
     suspend fun setLastBackupAt(v: Long) = context.store.edit { it[K.lastBackupAt] = v }
+    suspend fun setOnboardingDone(v: Boolean) = context.store.edit { it[K.onboardingDone] = v }
+
+    /**
+     * 1.6 (React Native) kept its settings in AsyncStorage's SQLite file. It is left
+     * behind when the same package updates to 2.x, so its presence means "came from 1.6".
+     */
+    fun cameFromV1(): Boolean = context.getDatabasePath("RKStorage").exists()
 
     companion object {
         val CURRENCIES = listOf("USD", "EUR", "GBP", "TRY")

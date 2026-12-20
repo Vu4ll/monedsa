@@ -136,4 +136,46 @@
     <string name="progress_backup">Verileriniz yedekleniyor…</string>
     <string name="progress_download">Yedek indiriliyor…</string>
     <string name="progress_restore">Verileriniz geri yükleniyor…</string>
+
+    <!-- Welcome screens -->
+    <string name="show_welcome">Tanıtımı göster</string>
+    <string name="onb_skip">Atla</string>
+    <string name="onb_next">İleri</string>
+    <string name="onb_start">Başlayın</string>
+    <string name="onb_change">Değiştir</string>
+    <string name="onb_welcome_title">Monedsa\'ya hoş geldiniz</string>
+    <string name="onb_welcome_text">Gelir ve giderlerinizi sade ve gizli bir şekilde takip edin.</string>
+    <string name="onb_welcome_back_title">Tekrar hoş geldiniz</string>
+    <string name="onb_welcome_back_text">Monedsa 2 artık tamamen çevrimdışı çalışıyor: hesap ve sunucu yok. Verileriniz telefonunuzda kalır.</string>
+    <string name="onb_welcome_point_private">Hesap yok, reklam yok, takip yok</string>
+    <string name="onb_welcome_point_drive">İsteğe bağlı olarak kendi Google Drive\'ınıza yedekleme</string>
+    <string name="onb_features_title">Neler yapabilirsiniz</string>
+    <string name="onb_feature_tx">Gelir ve giderler</string>
+    <string name="onb_feature_tx_desc">Tutarları kategori, tarih ve notla ekleyin</string>
+    <string name="onb_feature_month">Aylık özet</string>
+    <string name="onb_feature_month_desc">Bakiyeniz ve paranızın nereye gittiği</string>
+    <string name="onb_feature_categories">Kendi kategorileriniz</string>
+    <string name="onb_feature_categories_desc">Her biri kendi simgesi ve rengiyle</string>
+    <string name="onb_feature_search">Sıralama, filtre ve arama</string>
+    <string name="onb_feature_search_desc">Herhangi bir işlemi saniyeler içinde bulun</string>
+    <string name="onb_feature_look">Size göre görünüm</string>
+    <string name="onb_feature_look_desc">Açık veya koyu tema; Türkçe, İngilizce veya Felemenkçe</string>
+    <string name="onb_v1_title">Monedsa 1.6\'dan mı geliyorsunuz?</string>
+    <string name="onb_v1_title_detected">1.6\'daki verilerinizi aktarın</string>
+    <string name="onb_v1_text">Monedsa 1.6\'da Verilerimi dışa aktar ile kaydettiğiniz .json dosyasını seçin. İşlemleriniz ve kategorileriniz bu cihaza aktarılır.</string>
+    <string name="onb_v1_no_file_title">Dışa aktarım dosyanız yok mu?</string>
+    <string name="onb_v1_no_file_text">Eski sunucu kapatıldı. 1 Mayıs 2027\'ye kadar %1$s adresine e-posta göndererek verilerinizi talep edebilirsiniz.</string>
+    <string name="onb_v1_new_user">Monedsa\'yı ilk kez mi kullanıyorsunuz? İleri\'ye dokunmanız yeterli.</string>
+    <string name="onb_backup_title">Yedek alın</string>
+    <string name="onb_backup_text">Verileriniz yalnızca bu telefonda saklanır. Onları kendi Google Drive\'ınızda, yalnızca Monedsa\'nın açabildiği gizli bir klasöre yedekleyin.</string>
+    <string name="onb_backup_restore">Google Drive\'dan geri yükle</string>
+    <string name="onb_backup_later">Bunu istediğiniz zaman Ayarlar\'dan değiştirebilirsiniz.</string>
+    <string name="onb_import_confirm_title">Verileriniz içe aktarılsın mı?</string>
+    <string name="onb_import_confirm_text">%1$d işlem ve %2$d kategori Monedsa\'ya aktarılacak.</string>
+    <string name="onb_import_confirm">İçe aktar</string>
+    <string name="onb_v1_done_title">Verileriniz aktarıldı</string>
+    <plurals name="onb_v1_done">
+        <item quantity="one">%1$d işlem bu cihaza aktarıldı.</item>
+        <item quantity="other">%1$d işlem bu cihaza aktarıldı.</item>
+    </plurals>
 </resources>

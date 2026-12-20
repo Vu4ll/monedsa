@@ -137,4 +137,46 @@
     <string name="progress_backup">Backing up your data…</string>
     <string name="progress_download">Downloading backup…</string>
     <string name="progress_restore">Restoring your data…</string>
+
+    <!-- Welcome screens -->
+    <string name="show_welcome">Show the introduction</string>
+    <string name="onb_skip">Skip</string>
+    <string name="onb_next">Next</string>
+    <string name="onb_start">Get started</string>
+    <string name="onb_change">Change</string>
+    <string name="onb_welcome_title">Welcome to Monedsa</string>
+    <string name="onb_welcome_text">Keep track of your income and expenses, simply and privately.</string>
+    <string name="onb_welcome_back_title">Welcome back</string>
+    <string name="onb_welcome_back_text">Monedsa 2 works fully offline now: no account and no server. Your data lives on your phone.</string>
+    <string name="onb_welcome_point_private">No account, no ads, no tracking</string>
+    <string name="onb_welcome_point_drive">Optional backup to your own Google Drive</string>
+    <string name="onb_features_title">What you can do</string>
+    <string name="onb_feature_tx">Income and expenses</string>
+    <string name="onb_feature_tx_desc">Add amounts with a category, date and note</string>
+    <string name="onb_feature_month">Monthly overview</string>
+    <string name="onb_feature_month_desc">Your balance and where the money went</string>
+    <string name="onb_feature_categories">Your own categories</string>
+    <string name="onb_feature_categories_desc">Each with an icon and colour</string>
+    <string name="onb_feature_search">Sort, filter and search</string>
+    <string name="onb_feature_search_desc">Find any transaction in seconds</string>
+    <string name="onb_feature_look">Your look</string>
+    <string name="onb_feature_look_desc">Light or dark theme, in English, Turkish or Dutch</string>
+    <string name="onb_v1_title">Coming from Monedsa 1.6?</string>
+    <string name="onb_v1_title_detected">Bring over your data from 1.6</string>
+    <string name="onb_v1_text">Pick the .json file you saved with Export my data in Monedsa 1.6. Your transactions and categories will appear on this device.</string>
+    <string name="onb_v1_no_file_title">No export file?</string>
+    <string name="onb_v1_no_file_text">The old server has shut down. Until 1 May 2027 you can request your data by emailing %1$s.</string>
+    <string name="onb_v1_new_user">New to Monedsa? Just tap Next.</string>
+    <string name="onb_backup_title">Keep a backup</string>
+    <string name="onb_backup_text">Your data is stored only on this phone. Back it up to a private folder in your own Google Drive that only Monedsa can open.</string>
+    <string name="onb_backup_restore">Restore from Google Drive</string>
+    <string name="onb_backup_later">You can change this any time in Settings.</string>
+    <string name="onb_import_confirm_title">Import your data?</string>
+    <string name="onb_import_confirm_text">%1$d transactions and %2$d categories will be brought into Monedsa.</string>
+    <string name="onb_import_confirm">Import</string>
+    <string name="onb_v1_done_title">Your data is here</string>
+    <plurals name="onb_v1_done">
+        <item quantity="one">%1$d transaction is now on this device.</item>
+        <item quantity="other">%1$d transactions are now on this device.</item>
+    </plurals>
 </resources>

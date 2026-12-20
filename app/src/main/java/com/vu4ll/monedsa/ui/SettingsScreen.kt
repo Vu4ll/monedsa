@@ -1,11 +1,7 @@
 package com.vu4ll.monedsa.ui
 
-import android.app.Activity
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.IntentSenderRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.clickable
 import androidx.compose.animation.AnimatedVisibility
@@ -13,10 +9,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Surface
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +26,7 @@ import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.BrightnessAuto
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.BugReport
@@ -52,20 +45,16 @@ import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -85,19 +74,13 @@ import androidx.core.os.LocaleListCompat
 import com.vu4ll.monedsa.AppContainer
 import com.vu4ll.monedsa.BuildConfig
 import com.vu4ll.monedsa.ui.components.ChoiceSheet
-import com.vu4ll.monedsa.ui.components.ConfirmDialog
 import com.vu4ll.monedsa.R
-import com.vu4ll.monedsa.backup.BackupException
-import com.vu4ll.monedsa.backup.BackupFile
 import com.vu4ll.monedsa.backup.BackupWorker
-import com.vu4ll.monedsa.backup.DriveAuth
 import com.vu4ll.monedsa.data.AutoBackup
 import com.vu4ll.monedsa.data.Prefs
 import com.vu4ll.monedsa.data.Settings
 import com.vu4ll.monedsa.data.ThemeMode
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
@@ -108,125 +91,17 @@ private const val SOURCE_URL = "https://github.com/Vu4ll/monedsa"
 private const val ISSUES_URL = "https://github.com/Vu4ll/monedsa/issues/new"
 private const val STORE_URL = "https://play.google.com/store/apps/details?id=com.vu4ll.monedsa"
 
-/** What to do once Drive authorization succeeds. */
-private enum class DriveAction { CONNECT, BACKUP, RESTORE }
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(c: AppContainer, s: Settings) {
+fun SettingsScreen(c: AppContainer, s: Settings, onShowWelcome: () -> Unit = {}) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     var dialog by remember { mutableStateOf<String?>(null) }
-    // Text of the running Drive/restore step, shown as a small progress pill; null when idle.
-    var busy by remember { mutableStateOf<Int?>(null) }
-    var pendingAction by remember { mutableStateOf<DriveAction?>(null) }
-    var pendingRestore by remember { mutableStateOf<BackupFile?>(null) }
     val allTime by c.db.transactions().observeStats().collectAsStateWithLifecycle(null)
-
-    fun msg(id: Int, vararg args: Any) = scope.launch { snackbar.showSnackbar(ctx.getString(id, *args)) }
-
-    fun errorMsg(e: Exception) = scope.launch {
-        snackbar.showSnackbar(if (e is BackupException) e.message.orEmpty() else ctx.getString(R.string.error_drive))
-    }
-
-    suspend fun runWithToken(action: DriveAction, token: String) {
-        when (action) {
-            DriveAction.CONNECT -> {
-                c.prefs.setDriveConnected(true)
-                msg(R.string.drive_connected)
-            }
-            DriveAction.BACKUP -> {
-                c.drive.upload(token, c.backup.exportJson())
-                c.prefs.setDriveConnected(true)
-                c.prefs.setLastBackupAt(System.currentTimeMillis())
-                msg(R.string.backup_done)
-            }
-            DriveAction.RESTORE -> {
-                val text = c.drive.download(token)
-                if (text == null) msg(R.string.no_backup_found)
-                else pendingRestore = withContext(Dispatchers.Default) { c.backup.parse(text) }
-            }
-        }
-    }
-
-    val consent = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
-        val action = pendingAction ?: return@rememberLauncherForActivityResult
-        pendingAction = null
-        if (res.resultCode != Activity.RESULT_OK) {
-            // A cancel returns no data; a Google-side error (e.g. no OAuth client) carries a status.
-            if (res.data != null) runCatching { c.drive.handleConsentResult(res.data) }.onFailure { e ->
-                android.util.Log.w("Monedsa", "Drive authorization failed", e)
-                msg(R.string.error_drive_auth, e.message.orEmpty())
-            }
-            return@rememberLauncherForActivityResult
-        }
-        scope.launch {
-            busy = action.progress
-            try {
-                when (val auth = c.drive.handleConsentResult(res.data)) {
-                    is DriveAuth.Token -> runWithToken(action, auth.value)
-                    is DriveAuth.NeedsConsent -> msg(R.string.error_drive)
-                }
-            } catch (e: Exception) {
-                errorMsg(e)
-            } finally {
-                busy = null
-            }
-        }
-    }
-
-    suspend fun driveNow(action: DriveAction) {
-        busy = action.progress
-        try {
-            when (val auth = c.drive.authorize()) {
-                is DriveAuth.Token -> runWithToken(action, auth.value)
-                is DriveAuth.NeedsConsent -> {
-                    pendingAction = action
-                    consent.launch(IntentSenderRequest.Builder(auth.intent.intentSender).build())
-                }
-            }
-        } catch (e: Exception) {
-            errorMsg(e)
-        } finally {
-            busy = null
-        }
-    }
-
-    fun drive(action: DriveAction) {
-        if (busy != null) return
-        scope.launch { driveNow(action) }
-    }
-
-    val importFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        uri ?: return@rememberLauncherForActivityResult
-        scope.launch {
-            try {
-                val text = withContext(Dispatchers.IO) {
-                    ctx.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
-                }
-                pendingRestore = withContext(Dispatchers.Default) { c.backup.parse(text) }
-            } catch (e: Exception) {
-                errorMsg(if (e is BackupException) e else BackupException(ctx.getString(R.string.error_import)))
-            }
-        }
-    }
-
-    val exportFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        uri ?: return@rememberLauncherForActivityResult
-        scope.launch {
-            try {
-                val text = c.backup.exportJson()
-                withContext(Dispatchers.IO) {
-                    ctx.contentResolver.openOutputStream(uri, "wt")!!.bufferedWriter().use { it.write(text) }
-                }
-                msg(R.string.export_done)
-            } catch (e: Exception) {
-                android.util.Log.w("Monedsa", "Export to file failed", e)
-                msg(R.string.error_export)
-            }
-        }
-    }
+    val backup = rememberBackupActions(c, onMessage = { scope.launch { snackbar.showSnackbar(it) } })
+    val busy = backup.busy
+    fun drive(action: DriveAction) = backup.drive(action)
 
     fun open(url: String) = ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
 
@@ -308,11 +183,11 @@ fun SettingsScreen(c: AppContainer, s: Settings) {
             // Only offered when there is something to save.
             if ((allTime?.total ?: 0) > 0) {
                 Row(Icons.Default.SaveAlt, R.string.export_file, stringResource(R.string.export_file_desc)) {
-                    exportFile.launch("monedsa-backup-${java.time.LocalDate.now()}.json")
+                    backup.exportFile()
                 }
             }
             Row(Icons.Default.FileOpen, R.string.import_file, stringResource(R.string.import_file_desc)) {
-                importFile.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+                backup.importFile()
             }
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
@@ -323,6 +198,7 @@ fun SettingsScreen(c: AppContainer, s: Settings) {
             Row(Icons.Default.Policy, R.string.privacy_policy, null, trailingLink = true) { open(PRIVACY_URL) }
             Row(Icons.Default.BugReport, R.string.report_issue, null, trailingLink = true) { open(ISSUES_URL) }
             Row(Icons.Default.Star, R.string.rate_app, null, trailingLink = true) { open(STORE_URL) }
+            Row(Icons.Default.AutoAwesome, R.string.show_welcome, null) { onShowWelcome() }
             androidx.compose.foundation.layout.Spacer(Modifier.padding(bottom = space))
         }
     }
@@ -358,56 +234,9 @@ fun SettingsScreen(c: AppContainer, s: Settings) {
         }
     }
 
-    pendingRestore?.let { file ->
-        ConfirmDialog(
-            title = stringResource(R.string.restore_confirm_title),
-            text = stringResource(R.string.restore_confirm_text, file.transactions.size, file.categories.size),
-            confirmLabel = stringResource(R.string.restore),
-            dismissLabel = stringResource(R.string.cancel),
-            onDismiss = { pendingRestore = null },
-            onConfirm = {
-                pendingRestore = null
-                scope.launch {
-                    busy = R.string.progress_restore
-                    try {
-                        c.backup.restore(file)
-                        msg(R.string.restore_done)
-                    } catch (e: Exception) {
-                        errorMsg(if (e is BackupException) e else BackupException(ctx.getString(R.string.error_import)))
-                    } finally {
-                        busy = null
-                    }
-                }
-            },
-        )
-    }
+    RestoreConfirm(backup)
 }
 
-/** Small floating "working on it" note above the bottom bar, in place of a blocking dialog. */
-@Composable
-private fun ProgressPill(text: String) {
-    Surface(
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.inverseSurface,
-        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
-        shadowElevation = 6.dp,
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-    ) {
-        androidx.compose.foundation.layout.Row(Modifier.padding(start = 16.dp, end = 20.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircularProgressIndicator(
-                Modifier.size(18.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.inversePrimary,
-            )
-            Spacer(Modifier.width(12.dp))
-            Text(text, style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-}
-
-private val DriveAction.progress get() = when (this) {
-    DriveAction.CONNECT -> R.string.progress_connect
-    DriveAction.BACKUP -> R.string.progress_backup
-    DriveAction.RESTORE -> R.string.progress_download
-}
 
 @Composable
 private fun Section(title: Int) {
@@ -468,7 +297,7 @@ private fun autoLabel(a: AutoBackup) = when (a) {
 }
 
 
-private fun currencyName(code: String): String =
+internal fun currencyName(code: String): String =
     java.util.Currency.getInstance(code).getDisplayName(Locale.getDefault()).replaceFirstChar { it.titlecase(Locale.getDefault()) }
 
 @Composable

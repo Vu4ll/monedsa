@@ -9,7 +9,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.animation.Crossfade
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import com.vu4ll.monedsa.ui.OnboardingScreen
 import androidx.compose.runtime.SideEffect
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.runtime.getValue
@@ -47,6 +53,15 @@ class MainActivity : AppCompatActivity() {
         setContent {
             val settings by container.prefs.settings.collectAsStateWithLifecycle(null)
             val s = settings ?: return@setContent
+            if (s.onboardingDone == null) {
+                // First launch of this version: people who already use the app skip the welcome
+                // screens. Decided before the splash lifts so nothing flashes.
+                LaunchedEffect(Unit) {
+                    val hasData = container.db.transactions().observeStats().first().total > 0
+                    container.prefs.setOnboardingDone(hasData || s.driveConnected)
+                }
+                return@setContent
+            }
             SideEffect { ready = true }
             val dark = when (s.theme) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -60,7 +75,13 @@ class MainActivity : AppCompatActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                 onDispose {}
             }
-            MonedsaTheme(dark) { AppNav(container, s) }
+            val scope = rememberCoroutineScope()
+            MonedsaTheme(dark) {
+                Crossfade(s.onboardingDone == true, label = "onboarding") { done ->
+                    if (done) AppNav(container, s, onShowWelcome = { scope.launch { container.prefs.setOnboardingDone(false) } })
+                    else OnboardingScreen(container, s, onDone = { scope.launch { container.prefs.setOnboardingDone(true) } })
+                }
+            }
         }
     }
 
