@@ -7,7 +7,7 @@
 >
 > **Exporteer je gegevens vóór de uitschakeling:** ga in Monedsa 1.6 naar *Instellingen → Mijn gegevens exporteren* en bewaar het `.json`-bestand. Na de update naar 2.0 zet je het terug via *Instellingen → Importeren uit bestand*. Te laat? Tot 1 mei 2027 kun je je oude gegevens opvragen door te mailen naar [contact@vu4ll.nl](mailto:contact@vu4ll.nl).
 
-![Version](https://img.shields.io/badge/version-2.1-blue.svg)
+![Version](https://img.shields.io/badge/version-2.2-blue.svg)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff.svg)
 ![Android](https://img.shields.io/badge/Android-7.0+-3ddc84.svg)
 ![License](https://img.shields.io/badge/license-GPL3-yellow.svg)

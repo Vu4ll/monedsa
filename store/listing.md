@@ -1,4 +1,4 @@
-# Google Play listing texts (2.1)
+# Google Play listing texts (2.2)
 
 App name stays: `Monedsa - Manage Your Expenses` (EN), translations as they are.
 
@@ -34,12 +34,11 @@ Website: monedsa.vu4ll.nl
 Questions or feedback: contact@vu4ll.nl
 
 ### What's new (release notes, max 500)
-Monedsa 2.1 is a new, fully offline app.
-- No account or server: your data stays on your phone
-- Optional backup to your own Google Drive
-- New design with light and dark theme, category icons and a spending overview
-- Export and import your data as a file
-Coming from 1.6? Import your exported file in Settings. Missed it? Email contact@vu4ll.nl before 1 May 2027.
+Monedsa 2.2 welcomes you with a short introduction on first launch.
+- See what the app can do and pick your currency right away
+- Coming from 1.6? Monedsa recognises it and helps you import your exported file
+- Set up a Google Drive backup, or restore one, before you start
+You can open the introduction again from Settings.
 
 ## tr-TR
 
@@ -73,12 +72,11 @@ Web sitesi: monedsa.vu4ll.nl
 Soru ve öneriler: contact@vu4ll.nl
 
 ### Yenilikler
-Monedsa 2.1 tamamen çevrimdışı çalışan yeni bir uygulama.
-- Hesap ya da sunucu yok: verileriniz telefonunuzda kalır
-- İsteğe bağlı olarak kendi Google Drive'ınıza yedekleme
-- Açık ve koyu temalı yeni tasarım, kategori ikonları ve harcama özeti
-- Verilerinizi dosya olarak dışa ve içe aktarma
-1.6'dan mı geliyorsunuz? Dışa aktardığınız dosyayı Ayarlar'dan yükleyin. Kaçırdıysanız 1 Mayıs 2027'ye kadar contact@vu4ll.nl adresine yazın.
+Monedsa 2.2 ilk açılışta sizi kısa bir tanıtımla karşılıyor.
+- Uygulamanın neler yapabildiğini görün ve para biriminizi hemen seçin
+- 1.6'dan mı geliyorsunuz? Monedsa bunu tanır ve dışa aktardığınız dosyayı yüklemenize yardım eder
+- Başlamadan önce Google Drive yedeklemesini kurun ya da bir yedeği geri yükleyin
+Tanıtımı Ayarlar'dan yeniden açabilirsiniz.
 
 ## nl-NL
 
@@ -112,9 +110,8 @@ Website: monedsa.vu4ll.nl
 Vragen of feedback: contact@vu4ll.nl
 
 ### Wat is er nieuw
-Monedsa 2.1 is een nieuwe, volledig offline app.
-- Geen account of server: je gegevens blijven op je telefoon
-- Optioneel een back-up in je eigen Google Drive
-- Nieuw ontwerp met licht en donker thema, categorie-iconen en een uitgavenoverzicht
-- Exporteer en importeer je gegevens als bestand
-Kom je van 1.6? Importeer je geëxporteerde bestand via Instellingen. Te laat? Mail vóór 1 mei 2027 naar contact@vu4ll.nl.
+Monedsa 2.2 verwelkomt je bij de eerste start met een korte introductie.
+- Zie wat de app kan en kies meteen je valuta
+- Kom je van 1.6? Monedsa herkent het en helpt je je geëxporteerde bestand te importeren
+- Stel een back-up in Google Drive in, of zet er een terug, voordat je begint
+Je kunt de introductie opnieuw openen via Instellingen.

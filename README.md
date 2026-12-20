@@ -7,7 +7,7 @@
 >
 > **Export your data before the shutdown:** in Monedsa 1.6, go to *Settings → Export my data* and keep the `.json` file. After updating to 2.0, use *Settings → Import from file* to bring it back. Missed it? Until 1 May 2027 you can request your old data by emailing [contact@vu4ll.nl](mailto:contact@vu4ll.nl).
 
-![Version](https://img.shields.io/badge/version-2.1-blue.svg)
+![Version](https://img.shields.io/badge/version-2.2-blue.svg)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff.svg)
 ![Android](https://img.shields.io/badge/Android-7.0+-3ddc84.svg)
 ![License](https://img.shields.io/badge/license-GPL3-yellow.svg)

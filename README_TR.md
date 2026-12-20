@@ -7,7 +7,7 @@ Türkçe | [İngilizce](README.md) | [Felemenkçe](README_NL.md)
 >
 > **Sunucu kapanmadan önce verilerinizi dışa aktarın:** Monedsa 1.6'da *Ayarlar → Verilerimi dışa aktar* ile `.json` dosyasını kaydedin. 2.0'a güncelledikten sonra *Ayarlar → Dosyadan içe aktar* ile geri yükleyin. Dışa aktarmayı kaçırdıysanız, 1 Mayıs 2027'ye kadar [contact@vu4ll.nl](mailto:contact@vu4ll.nl) adresine yazarak eski verilerinizi talep edebilirsiniz.
 
-![Version](https://img.shields.io/badge/version-2.1-blue.svg)
+![Version](https://img.shields.io/badge/version-2.2-blue.svg)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff.svg)
 ![Android](https://img.shields.io/badge/Android-7.0+-3ddc84.svg)
 ![License](https://img.shields.io/badge/license-GPL3-yellow.svg)
