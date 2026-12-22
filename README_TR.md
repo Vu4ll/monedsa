@@ -2,10 +2,10 @@
 
 Türkçe | [İngilizce](README.md) | [Felemenkçe](README_NL.md)
 
-> [!WARNING]
-> **Monedsa sunucusu 20 Aralık 2026'da kapatılıyor.** Monedsa 2.0 tamamen çevrimdışı çalışan yeni bir sürüm: verileriniz cihazınızda kalır, isterseniz kendi Google Drive'ınıza yedekleyebilirsiniz. Hesap veya giriş gerekmez.
->
-> **Sunucu kapanmadan önce verilerinizi dışa aktarın:** Monedsa 1.6'da *Ayarlar → Verilerimi dışa aktar* ile `.json` dosyasını kaydedin. 2.0'a güncelledikten sonra *Ayarlar → Dosyadan içe aktar* ile geri yükleyin. Dışa aktarmayı kaçırdıysanız, 1 Mayıs 2027'ye kadar [contact@vu4ll.nl](mailto:contact@vu4ll.nl) adresine yazarak eski verilerinizi talep edebilirsiniz.
+**Gelir ve giderlerinizi telefonunuzda takip edin: hesap yok, sunucu yok, reklam yok.** Monedsa tamamen çevrimdışı çalışır: verileriniz cihazınızda kalır, isterseniz kendi Google Drive'ınıza yedekleyebilirsiniz.
+
+> [!NOTE]
+> **Monedsa 1.x'ten mi geliyorsunuz?** Eski Monedsa sunucusu 20 Aralık 2026'da kapatıldı. Verilerinizi Monedsa 1.6'da dışa aktardıysanız (*Ayarlar → Verilerimi dışa aktar*), 2.0'da *Ayarlar → Dosyadan içe aktar* ile geri yükleyin. Dışa aktarmayı kaçırdıysanız, 1 Mayıs 2027'ye kadar [contact@vu4ll.nl](mailto:contact@vu4ll.nl) adresine yazarak eski verilerinizi talep edebilirsiniz.
 
 ![Version](https://img.shields.io/badge/version-2.2-blue.svg)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff.svg)

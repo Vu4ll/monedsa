@@ -2,10 +2,10 @@
 
 [Turkish](README_TR.md) | English | [Dutch](README_NL.md)
 
-> [!WARNING]
-> **The Monedsa server is shutting down on 20 December 2026.** Monedsa 2.0 is a new, fully offline version: your data stays on your device and can optionally be backed up to your own Google Drive. No account or login needed.
->
-> **Export your data before the shutdown:** in Monedsa 1.6, go to *Settings → Export my data* and keep the `.json` file. After updating to 2.0, use *Settings → Import from file* to bring it back. Missed it? Until 1 May 2027 you can request your old data by emailing [contact@vu4ll.nl](mailto:contact@vu4ll.nl).
+**Track your income and expenses on your phone, with no account, no server and no ads.** Monedsa works fully offline: your data stays on your device and can optionally be backed up to your own Google Drive.
+
+> [!NOTE]
+> **Coming from Monedsa 1.x?** The old Monedsa server shut down on 20 December 2026. If you exported your data in Monedsa 1.6 (*Settings → Export my data*), bring it back in 2.0 with *Settings → Import from file*. Didn't export in time? Until 1 May 2027 you can request your old data by emailing [contact@vu4ll.nl](mailto:contact@vu4ll.nl).
 
 ![Version](https://img.shields.io/badge/version-2.2-blue.svg)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff.svg)

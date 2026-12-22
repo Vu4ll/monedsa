@@ -2,10 +2,10 @@
 
 [Turks](README_TR.md) | [Engels](README.md) | Nederlands
 
-> [!WARNING]
-> **De Monedsa-server wordt op 20 december 2026 uitgeschakeld.** Monedsa 2.0 is een nieuwe, volledig offline versie: je gegevens blijven op je apparaat en je kunt ze optioneel in je eigen Google Drive back-uppen. Geen account of inloggen nodig.
->
-> **Exporteer je gegevens vóór de uitschakeling:** ga in Monedsa 1.6 naar *Instellingen → Mijn gegevens exporteren* en bewaar het `.json`-bestand. Na de update naar 2.0 zet je het terug via *Instellingen → Importeren uit bestand*. Te laat? Tot 1 mei 2027 kun je je oude gegevens opvragen door te mailen naar [contact@vu4ll.nl](mailto:contact@vu4ll.nl).
+**Houd je inkomsten en uitgaven bij op je telefoon, zonder account, zonder server en zonder advertenties.** Monedsa werkt volledig offline: je gegevens blijven op je apparaat en je kunt ze optioneel in je eigen Google Drive back-uppen.
+
+> [!NOTE]
+> **Kom je van Monedsa 1.x?** De oude Monedsa-server is op 20 december 2026 uitgeschakeld. Heb je je gegevens in Monedsa 1.6 geëxporteerd (*Instellingen → Mijn gegevens exporteren*), zet ze dan in 2.0 terug via *Instellingen → Importeren uit bestand*. Niet op tijd geëxporteerd? Tot 1 mei 2027 kun je je oude gegevens opvragen door te mailen naar [contact@vu4ll.nl](mailto:contact@vu4ll.nl).
 
 ![Version](https://img.shields.io/badge/version-2.2-blue.svg)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff.svg)
