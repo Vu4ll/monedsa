@@ -21,6 +21,12 @@ alt="Download from Google Play" height="80">](https://play.google.com/store/apps
 
 Web sitesi: [monedsa.vu4ll.nl](https://monedsa.vu4ll.nl/tr/)
 
+Monedsa, her ay ne kadar girdiğini, ne kadar çıktığını ve ne kadar kaldığını hesap açmadan görmek isteyen herkes içindir.
+
+## 💾 Yedekleme nasıl çalışır
+
+Yedekleme sizin seçiminizdir. Açarsanız Monedsa, kendi Google Drive'ınızda yalnızca Monedsa'nın açabildiği gizli bir uygulama klasörüne bir kopya kaydeder. Hemen yedekleyebilir ya da her gün veya her hafta otomatik çalışmasına izin verebilirsiniz. Telefon değiştirirseniz verilerinizi geri getirmek için yedek dosyasını içe aktarın.
+
 ## 📱 Özellikler
 
 - **Gelir ve giderler:** tutar, kategori, tarih ve isteğe bağlı açıklamayla işlem ekleyin, düzenleyin ve silin
