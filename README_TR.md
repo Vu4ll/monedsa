@@ -37,7 +37,7 @@ Monedsa, her ay ne kadar para girdiğini, ne kadar çıktığını ve geriye ne 
 
 ## 💾 Yedekleme nasıl çalışır
 
-Yedekleme sizin seçiminizdir. Açarsanız Monedsa, kendi Google Drive'ınızda yalnızca Monedsa'nın açabildiği gizli bir uygulama klasörüne bir kopya kaydeder. Hemen yedekleyebilir ya da her gün veya her hafta otomatik çalışmasına izin verebilirsiniz. Telefon değiştirirseniz aynı Google hesabını bağlayıp Google Drive'dan geri yükle seçeneğini kullanın.
+Yedekleme sizin seçiminizdir. Açarsanız Monedsa, kendi Google Drive'ınızda yalnızca Monedsa'nın açabildiği gizli bir uygulama klasörüne bir kopya kaydeder. Hemen yedekleyebilir ya da her gün veya her hafta otomatik çalışmasına izin verebilirsiniz. Telefon değiştirirseniz aynı Google hesabını bağlayıp *Google Drive'dan geri yükle* seçeneğini kullanın.
 
 ## 🔒 Gizlilik
 

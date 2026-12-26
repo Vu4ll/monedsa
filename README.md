@@ -37,7 +37,7 @@ It is for anyone who wants to see, each month, what came in, what went out, and 
 
 ## 💾 How backup works
 
-Backup is your choice. If you turn it on, Monedsa saves a copy to a private app folder in your own Google Drive; only Monedsa can open that folder. You can back up now, or let it run each day or each week. If you change phones, connect same Google account and choose Restore from Google Drive.
+Backup is your choice. If you turn it on, Monedsa saves a copy to a private app folder in your own Google Drive; only Monedsa can open that folder. You can back up now, or let it run each day or each week. If you change phones, connect the same Google account and choose *Restore from Google Drive*.
 
 ## 🔒 Privacy
 

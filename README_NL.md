@@ -37,7 +37,7 @@ Monedsa is voor iedereen die elke maand wil zien wat er binnenkwam, wat eruit gi
 
 ## 💾 Hoe back-up werkt
 
-Back-up is je eigen keuze. Zet je het aan, dan bewaart Monedsa een kopie in een privé-app-map in je eigen Google Drive; alleen Monedsa kan die map openen. Je kunt nu een back-up maken, of het elke dag of elke week laten lopen. Als je van telefoon wisselt, koppel je hetzelfde Google-account en kies je Herstellen vanuit Google Drive.
+Back-up is je eigen keuze. Als je hem aanzet, bewaart Monedsa een kopie in een privé-app-map in je eigen Google Drive; alleen Monedsa kan die map openen. Je kunt nu een back-up maken, of hem elke dag of elke week automatisch laten lopen. Als je van telefoon wisselt, koppel je hetzelfde Google-account en kies je *Herstellen vanuit Google Drive*.
 
 ## 🔒 Privacy
 
