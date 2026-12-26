@@ -23,10 +23,6 @@ Website: [monedsa.vu4ll.nl](https://monedsa.vu4ll.nl)
 
 It is for anyone who wants to see, each month, what came in, what went out, and what is left — without an account.
 
-## 💾 How backup works
-
-Backup is your choice. If you turn it on, Monedsa saves a copy to a private app folder in your own Google Drive; only Monedsa can open that folder. You can back up now, or let it run each day or each week. If you change phone, import the backup file to bring your data back.
-
 ## 📱 Features
 
 - **Income and expenses:** add, edit and delete transactions with an amount, category, date and optional description
@@ -38,6 +34,10 @@ Backup is your choice. If you turn it on, Monedsa saves a copy to a private app 
 - **Languages:** English, Turkish and Dutch
 - **Google Drive backup (optional):** back up now, or automatically every day or week, to a private app folder only Monedsa can open
 - **Import from file:** restore a backup file, or bring over your data from Monedsa 1.6
+
+## 💾 How backup works
+
+Backup is your choice. If you turn it on, Monedsa saves a copy to a private app folder in your own Google Drive; only Monedsa can open that folder. You can back up now, or let it run each day or each week. If you change phones, connect same Google account and choose Restore from Google Drive.
 
 ## 🔒 Privacy
 
