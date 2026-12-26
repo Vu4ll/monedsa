@@ -21,6 +21,12 @@ alt="Download from Google Play" height="80">](https://play.google.com/store/apps
 
 Website: [monedsa.vu4ll.nl](https://monedsa.vu4ll.nl/nl/)
 
+Monedsa is voor iedereen die elke maand wil zien wat er binnenkwam, wat eruit ging en wat er over is — zonder account.
+
+## 💾 Hoe back-up werkt
+
+Back-up is je eigen keuze. Als je hem aanzet, bewaart Monedsa een kopie in een privé-app-map in je eigen Google Drive; alleen Monedsa kan die map openen. Je kunt nu een back-up maken, of hem elke dag of elke week automatisch laten lopen. Als je van telefoon wisselt, importeer je het back-upbestand om je gegevens terug te halen.
+
 ## 📱 Functies
 
 - **Inkomsten en uitgaven:** transacties toevoegen, bewerken en verwijderen, met bedrag, categorie, datum en optionele omschrijving
