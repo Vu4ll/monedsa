@@ -21,6 +21,12 @@ alt="Download from Google Play" height="80">](https://play.google.com/store/apps
 
 Website: [monedsa.vu4ll.nl](https://monedsa.vu4ll.nl)
 
+It is for anyone who wants to see, each month, what came in, what went out, and what is left — without an account.
+
+## 💾 How backup works
+
+Backup is your choice. If you turn it on, Monedsa saves a copy to a private app folder in your own Google Drive; only Monedsa can open that folder. You can back up now, or let it run each day or each week. If you change phone, import the backup file to bring your data back.
+
 ## 📱 Features
 
 - **Income and expenses:** add, edit and delete transactions with an amount, category, date and optional description
